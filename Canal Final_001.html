@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CANAL FFAA TV — 200 Años</title>
+  <meta name="description" content="Conmemoración de los 200 años del Ejército de Honduras: historia, legado y transmisión en vivo." />
+
+  <style>
+    /* ====== ESTILOS GENERALES ====== */
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: #0b0f0c; /* negro verdoso */
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(180deg, #1a1f1b, #0b0f0c);
+    }
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #aaa;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section {
+      margin: 5rem 0;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    p {
+      max-width: 800px;
+      margin: auto;
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+
+    /* ====== VIDEO EN VIVO ====== */
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* proporción 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      margin: 30px auto;
+      max-width: 900px;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ====== ANIMACIONES APPLE STYLE ====== */
+    [reveal] {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* ====== ESTILO MILITAR ====== */
+    .militar {
+      background: linear-gradient(180deg, #0f1411, #1e2a21);
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    .militar h2 {
+      color: #8fcf7b; /* Color verde militar  */
+    }
+
+    /* ====== GALERÍA HISTÓRICA ====== */
+
+    .galeria {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 2rem 0;
+      scroll-snap-type: x mandatory;
+    }
+    .galeria img {
+      height: 300px;
+      border-radius: 15px;
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+      transition: transform 0.5s ease;
+    }
+    .galeria img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ====== fondo de los 200 AÑOS ====== */
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://sedena.gob.hn/assets/inicio/bicentenario.png') no-repeat center center/cover;
+      opacity: 0.08;
+      z-index: -1;
+    }
+
+    /* Scrollbar personalizada */
+    .galeria::-webkit-scrollbar {
+      height: 10px;
+    }
+    .galeria::-webkit-scrollbar-track {
+      background: #1e2a21;
+      border-radius: 10px;
+    }
+    .galeria::-webkit-scrollbar-thumb {
+      background: #8fcf7b;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CANAL FFAA TV — 200 Años</h1>
+    <p>Hoy es <span id="fecha-hoy"></span></p>
+  </header>
+
+  <main>
+    <!-- Sección Historia -->
+    <section id="historia" class="militar" reveal>
+      <h2>Nuestra Historia</h2>
+      <p>
+        Desde su fundación, el Ejército de Honduras ha sido el guardián de la soberanía nacional, evolucionando durante 200 años de historia con disciplina, honor y compromiso con el pueblo.
+      </p>
+    </section>
+
+    <!--  SECCIÓN DE TRANSMISIÓN EN VIVO -->
+
+    <section id="en-vivo" reveal>
+      <h2>Transmisión en Vivo</h2>
+      <div class="video-container">
+        <iframe 
+          src="https://youtu.be/Iy-dJwHVX84?list=RDH58vbez_m4E" 
+          title="Transmisión en vivo" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+        
+      </div>
+    </section>
+
+    <!-- Sección Legado -->
+     
+    <section id="legado" class="militar" reveal>
+      <h2>Legado y Futuro</h2>
+      <p>
+        Celebramos dos siglos de servicio a la patria, mirando al futuro con tecnología, preparación y compromiso con la seguridad y el bienestar de la nación.
+      </p>
+    </section>
+
+    <!-- Galería interactiva -->
+    <section id="galeria" class="militar" reveal>
+      <h2>Galería Histórica</h2>
+      <div class="galeria">
+        <img src="https://pbs.twimg.com/media/GabnXZmWoAAFU4X.jpg" alt="Evento histórico 1">
+        <img src="https://media.gettyimages.com/id/590236796/es/foto/united-states-army-troops-land-in-honduras-at-the-palmerola-base.jpg?s=1024x1024&w=gi&k=20&c=QRpVlZLhS3SexBDBQISfemXINhWvUQp9HvFOAZtvg8E=" alt="Evento histórico 2">
+        <img src="https://media.gettyimages.com/id/78402328/es/foto/soldiers-running-to-medical-helicopter.jpg?s=1024x1024&w=gi&k=20&c=h2VccgDaekZTtja85JExmeqvEaD1gueIcuozUJgLJPI=" alt="Evento histórico 3">
+        <img src="https://media.gettyimages.com/id/453570404/es/foto/reproduction-taken-on-august-13-2014-at-the-museum-of-militar-history-in-tegucigalpa-of-a-file.jpg?s=1024x1024&w=gi&k=20&c=FT3ic_GvNRk2dVAeWg-MGNpB3dtR9OLdtnCsjsouFHQ=" alt="Evento histórico 4">
+        <img src="https://media.gettyimages.com/id/2177475953/es/foto/tegucigalpa-honduras-general-of-the-joint-chiefs-of-staff-of-the-armed-forces-of-honduras.jpg?s=1024x1024&w=gi&k=20&c=oBANHmbpkrhGhRsU1yEIYsY7IS4xw441FXW1gSzFmX0=" alt="Evento histórico 5">
+        <img src="https://media.gettyimages.com/id/594372684/es/foto/the-anti-sandinista-forces-opposing-the-leftist-sandinistas-of-nicaragua-practice-military.jpg?s=1024x1024&w=gi&k=20&c=Yn9eU6v5wfHTL1boftbzu3ptsfK2yINa-fmtzXYS1As=" alt="Evento histórico 6">
+        <img src="https://media.gettyimages.com/id/453570490/es/foto/reproduction-taken-on-august-13-2014-at-the-museum-of-militar-history-in-tegucigalpa-of-a-file.jpg?s=1024x1024&w=gi&k=20&c=q5MDEQFFbW7mwGvLxX5McDB0Iu8JGSPgMimhYWaziZg=" alt="Evento histórico 7">
+        <img src="https://media.gettyimages.com/id/2177378052/es/foto/honduran-president-xiomara-castro-defense-minister-rixi-moncada-and-the-armed-forces-joint.jpg?s=1024x1024&w=gi&k=20&c=ycsbQydbs_BfFpobd8LHx4afusXFdSlavyrfRdt3rUI=" alt="Evento histórico 8">
+        <img src="https://media.gettyimages.com/id/585885004/es/foto/nicaraguan-soldiers-during-training.jpg?s=1024x1024&w=gi&k=20&c=oVXAyIqQRLdqUcGES_V9Y-mOx5XbfKD2j5GEN6Pe0mE=" alt="Evento histórico 9">
+        <img src="https://yt3.googleusercontent.com/uIkDGtmnofeWeBQzMaL8b7GJ0hCSyvEgFHOHPwlF2nRWwlqZ1rwNzS4ipjoBMSOkcypSHsfuOG8=s900-c-k-c0x00ffffff-no-rj" alt="Evento histórico 10">
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ====== FECHA AUTOMÁTICA ======
+    document.addEventListener("DOMContentLoaded", () => {
+      const fecha = new Date().toLocaleDateString("es-HN", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+      document.getElementById("fecha-hoy").textContent = fecha;
+    });
+
+    // ====== SCROLL REVEAL ======
+    const revealElements = document.querySelectorAll('[reveal]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
